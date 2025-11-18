@@ -1,16 +1,20 @@
-// src/pages/user/order.jsx (Updated Black–Blue Gradient Theme with Lamborghini Cars)
+// Updated Orange Theme + New Layout (McLaren Inspired)
 
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import PrimaryButton from '../../components/ui/primarybutton';
 
 const AVAILABLE_CARS = [
-  'Lambow Red',
-  'Lambow Black',
-  'Lambow Grey',
-  'Lambow White',
-  'Lambow Ultra Black',
-  'Lambow Green',
+'McLaren 720S',
+'McLaren 765LT',
+'McLaren GT',
+'McLaren Artura',
+'McLaren Senna',
+'McLaren P1',
+'McLaren MP4-12C',
+'McLaren 600LT',
+'McLaren 675LT',
+
 ];
 
 const OrderPage = () => {
@@ -39,8 +43,7 @@ const OrderPage = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log('Order Submitted:', formData);
-    alert(`Order for ${formData.carModel || 'a vehicle'} placed! We will contact you soon.`);
+    alert(`Order for ${formData.carModel || 'a vehicle'} has been placed!`);
     setFormData({
       carModel: '',
       fullName: '',
@@ -52,141 +55,138 @@ const OrderPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-gray-950 to-blue-950 py-16 px-6 lg:px-20 xl:px-32 text-white">
+    <div className="min-h-screen bg-gradient-to-br from-black via-neutral-900 to-orange-900 py-16 px-6 lg:px-20 xl:px-32 text-white">
+
       {/* Title */}
-      <h1 className="text-5xl font-extrabold text-center mb-12 bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent drop-shadow-lg">
-        Place Your Order
+      <h1 className="text-5xl font-extrabold text-center mb-14 bg-gradient-to-r from-orange-400 to-orange-600 bg-clip-text text-transparent drop-shadow-xl tracking-wide">
+        McLaren Order Form
       </h1>
 
-      <div className="max-w-3xl mx-auto bg-gradient-to-br from-gray-900 via-gray-950 to-black p-10 md:p-14 rounded-3xl border border-blue-800/30 shadow-[0_0_40px_-10px_rgba(59,130,246,0.5)]">
-        <form onSubmit={handleSubmit} className="space-y-8">
-          
-          {/* Car Model */}
-          <div>
-            <label htmlFor="carModel" className="block text-lg font-semibold text-blue-300 mb-2">
-              Select Car Model
-            </label>
-            <select
-              id="carModel"
-              name="carModel"
-              value={formData.carModel}
-              onChange={handleChange}
-              required
-              className="w-full p-3 rounded-xl bg-gray-900 border border-blue-800/40 text-white focus:ring-2 focus:ring-blue-600/60 focus:border-blue-500 transition-all duration-300"
-            >
-              <option value="" disabled>-- Choose a Car --</option>
-              {AVAILABLE_CARS.map((car) => (
-                <option key={car} value={car} className="bg-gray-900">{car}</option>
-              ))}
-            </select>
-            {modelFromUrl && (
-              <p className="text-sm text-blue-400 mt-2 italic">
-                Pre-selected from the Car Listing Page.
-              </p>
-            )}
-          </div>
+      {/* New split layout */}
+      <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
 
-          {/* User Details */}
-          <h2 className="text-2xl font-bold text-blue-400 pt-4 border-t border-blue-800/40">
-            Your Details
-          </h2>
+        {/* LEFT SIDE — INFO PANEL */}
+        <div className="bg-gradient-to-br from-neutral-950 via-neutral-900 to-black p-8 rounded-3xl shadow-[0_0_45px_-12px_rgba(255,123,0,0.6)] border border-orange-700/30">
+          <h2 className="text-3xl font-bold text-orange-400 mb-6">Car Selection</h2>
 
-          <div>
-            <label htmlFor="fullName" className="block text-lg font-semibold text-blue-300 mb-2">
-              Full Name
-            </label>
-            <input
-              type="text"
-              id="fullName"
-              name="fullName"
-              value={formData.fullName}
-              onChange={handleChange}
-              required
-              className="w-full p-3 rounded-xl bg-gray-900 border border-blue-800/40 text-white focus:ring-2 focus:ring-blue-600/60 focus:border-blue-500"
-            />
-          </div>
+          <label className="block text-lg font-semibold text-orange-300 mb-2">
+            Choose Your McLaren
+          </label>
+          <select
+            id="carModel"
+            name="carModel"
+            value={formData.carModel}
+            onChange={handleChange}
+            required
+            className="w-full p-3 rounded-xl bg-black/70 border border-orange-700/40 text-white focus:ring-2 focus:ring-orange-500 focus:border-orange-400 transition"
+          >
+            <option value="" disabled>-- Select a McLaren Model --</option>
+            {AVAILABLE_CARS.map((car) => (
+              <option key={car} value={car} className="bg-black text-white">{car}</option>
+            ))}
+          </select>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          {modelFromUrl && (
+            <p className="text-sm text-orange-400 mt-2 italic">
+              Pre-selected from the McLaren Listing Page
+            </p>
+          )}
+        </div>
+
+        {/* RIGHT SIDE — ORDER FORM */}
+        <div className="bg-gradient-to-br from-neutral-950 via-neutral-900 to-black p-10 rounded-3xl border border-orange-700/30 shadow-[0_0_45px_-12px_rgba(255,123,0,0.6)]">
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <h2 className="text-3xl font-bold text-orange-400 mb-4">Your Details</h2>
+
+            {/* Full Name */}
             <div>
-              <label htmlFor="email" className="block text-lg font-semibold text-blue-300 mb-2">
-                Email Address
-              </label>
+              <label className="block text-lg font-semibold text-orange-300 mb-2">Full Name</label>
               <input
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
+                type="text"
+                name="fullName"
+                value={formData.fullName}
                 onChange={handleChange}
                 required
-                className="w-full p-3 rounded-xl bg-gray-900 border border-blue-800/40 text-white focus:ring-2 focus:ring-blue-600/60 focus:border-blue-500"
+                className="w-full p-3 rounded-xl bg-black/70 border border-orange-700/40 text-white focus:ring-2 focus:ring-orange-500"
               />
             </div>
 
+            {/* Email + Phone */}
+            <div className="grid md:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-lg font-semibold text-orange-300 mb-2">Email</label>
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                  className="w-full p-3 rounded-xl bg-black/70 border border-orange-700/40 text-white focus:ring-2 focus:ring-orange-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-lg font-semibold text-orange-300 mb-2">Phone</label>
+                <input
+                  type="tel"
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  required
+                  className="w-full p-3 rounded-xl bg-black/70 border border-orange-700/40 text-white focus:ring-2 focus:ring-orange-500"
+                />
+              </div>
+            </div>
+
+            {/* Address */}
             <div>
-              <label htmlFor="phone" className="block text-lg font-semibold text-blue-300 mb-2">
-                Phone Number
-              </label>
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                value={formData.phone}
+              <label className="block text-lg font-semibold text-orange-300 mb-2">Delivery Address</label>
+              <textarea
+                name="address"
+                rows="3"
+                value={formData.address}
                 onChange={handleChange}
                 required
-                className="w-full p-3 rounded-xl bg-gray-900 border border-blue-800/40 text-white focus:ring-2 focus:ring-blue-600/60 focus:border-blue-500"
-              />
+                className="w-full p-3 rounded-xl bg-black/70 border border-orange-700/40 text-white focus:ring-2 focus:ring-orange-500"
+              ></textarea>
             </div>
-          </div>
 
-          <div>
-            <label htmlFor="address" className="block text-lg font-semibold text-blue-300 mb-2">
-              Delivery Address
-            </label>
-            <textarea
-              id="address"
-              name="address"
-              rows="3"
-              value={formData.address}
-              onChange={handleChange}
-              required
-              className="w-full p-3 rounded-xl bg-gray-900 border border-blue-800/40 text-white focus:ring-2 focus:ring-blue-600/60 focus:border-blue-500"
-            ></textarea>
-          </div>
+            {/* Payment */}
+            <div>
+              <span className="block text-lg font-semibold text-orange-300 mb-2">Payment Method</span>
+              <div className="flex space-x-8">
+                <label className="flex items-center space-x-2 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="cash"
+                    checked={formData.paymentMethod === 'cash'}
+                    onChange={handleChange}
+                    className="h-5 w-5 text-orange-500"
+                  />
+                  <span>Cash on Delivery</span>
+                </label>
 
-          {/* Payment Method */}
-          <div>
-            <span className="block text-lg font-semibold text-blue-300 mb-2">Payment Method</span>
-            <div className="flex space-x-6 mt-2">
-              <label className="flex items-center space-x-2 cursor-pointer">
-                <input
-                  type="radio"
-                  name="paymentMethod"
-                  value="cash"
-                  checked={formData.paymentMethod === 'cash'}
-                  onChange={handleChange}
-                  className="h-5 w-5 text-blue-500 border-blue-600 focus:ring-blue-600"
-                />
-                <span className="text-gray-300">Cash on Delivery</span>
-              </label>
-              <label className="flex items-center space-x-2 cursor-pointer">
-                <input
-                  type="radio"
-                  name="paymentMethod"
-                  value="card"
-                  checked={formData.paymentMethod === 'card'}
-                  onChange={handleChange}
-                  className="h-5 w-5 text-blue-500 border-blue-600 focus:ring-blue-600"
-                />
-                <span className="text-gray-300">Credit/Debit Card</span>
-              </label>
+                <label className="flex items-center space-x-2 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="card"
+                    checked={formData.paymentMethod === 'card'}
+                    onChange={handleChange}
+                    className="h-5 w-5 text-orange-500"
+                  />
+                  <span>Credit/Debit Card</span>
+                </label>
+              </div>
             </div>
-          </div>
 
-          {/* Submit */}
-          <div className="pt-6 text-center">
-            <PrimaryButton text="Confirm Order" type="primary" />
-          </div>
-        </form>
+            {/* Submit */}
+            <div className="pt-4 text-center">
+              <PrimaryButton text="Place McLaren Order" type="primary" />
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   );
